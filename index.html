@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Battleship Command</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="609a232ab53e413e38d2.css" />
+  <script defer src="main.js"></script></head>
+  <body>
+    <div id="game-container">
+      <header>
+        <h1 class="game-title">BATTLESHIP</h1>
+        <div id="status-ticker">AWAITING COMMANDER...</div>
+      </header>
+
+      <section id="setup-phase" class="phase-container active">
+        <div class="control-panel">
+          <div class="input-group">
+            <label for="username-input">COMMANDER NAME</label>
+            <input
+              type="text"
+              id="username-input"
+              placeholder="ENTER NAME..."
+              autocomplete="off"
+              maxlength="15"
+            />
+          </div>
+          <div class="action-buttons">
+            <button id="btn-rotate" class="game-btn">
+              ROTATE AXIS: <span id="current-axis">HORIZONTAL</span>
+            </button>
+            <button id="btn-random" class="game-btn">AUTO-DEPLOY</button>
+            <button id="btn-start" class="game-btn primary" disabled>
+              START BATTLE
+            </button>
+          </div>
+        </div>
+
+        <div class="workspace">
+          <div class="shipyard-panel">
+            <h3>FLEET DOCK</h3>
+            <p class="instruction">Drag ships onto your grid</p>
+            <div id="shipyard-pool" class="ships-column">
+              <img
+                src="87f370fb13892b2e70d0.png"
+                class="draggable-ship"
+                draggable="true"
+                data-length="4"
+                id="ship-4"
+              />
+              <img
+                src="179de2c4367efaad2d55.png"
+                class="draggable-ship"
+                draggable="true"
+                data-length="3"
+                id="ship-3-1"
+              />
+              <img
+                src="179de2c4367efaad2d55.png"
+                class="draggable-ship"
+                draggable="true"
+                data-length="3"
+                id="ship-3-2"
+              />
+              <img
+                src="9081c913719c4ebaac54.png"
+                class="draggable-ship"
+                draggable="true"
+                data-length="2"
+                id="ship-2-1"
+              />
+              <img
+                src="9081c913719c4ebaac54.png"
+                class="draggable-ship"
+                draggable="true"
+                data-length="2"
+                id="ship-2-2"
+              />
+              <img
+                src="cb63d522cc7b8d97627f.png"
+                class="draggable-ship"
+                draggable="true"
+                data-length="1"
+                id="ship-1-1"
+              />
+              <img
+                src="cb63d522cc7b8d97627f.png"
+                class="draggable-ship"
+                draggable="true"
+                data-length="1"
+                id="ship-1-2"
+              />
+              <img
+                src="cb63d522cc7b8d97627f.png"
+                class="draggable-ship"
+                draggable="true"
+                data-length="1"
+                id="ship-1-3"
+              />
+            </div>
+          </div>
+
+          <div class="grid-panel">
+            <h3 class="board-label">YOUR OCEAN</h3>
+            <div id="setup-grid" class="ocean-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="combat-phase" class="phase-container hidden">
+        <div class="arena">
+          <div class="board-wrapper">
+            <h3 id="player-label-name" class="board-label">YOUR OCEAN</h3>
+            <div id="player-grid" class="ocean-grid"></div>
+          </div>
+          <div class="board-wrapper">
+            <h3 class="board-label">ENEMY'S OCEAN</h3>
+            <div id="computer-grid" class="ocean-grid attack-enabled"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="7ae76a76547b69e6f03b.js"></script>
+  </body>
+</html>
